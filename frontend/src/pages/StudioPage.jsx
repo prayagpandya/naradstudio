@@ -1,15 +1,15 @@
 /**
- * @fileoverview Studio Page — adapts FuzzPro's /studio architecture:
- * - Narad Maroon Hero with inline studio mascot workspace artwork
- * - Charcoal "Three habits we never break" sticky stacking cards (Bold · Clear · Reliable)
- * - Soft Cream full Services breakdown (01–04) wired to Content Microservice
- * - Closing YourTurn banner
+ * @fileoverview Studio Page — FuzzPro `/studio` rhythm featuring the official 3D character,
+ * sticky stacking Brand Pillars (Bold · Clear · Reliable), `"Craft across every medium."` Bento
+ * Video & Image Showcase, and full capabilities breakdown.
  */
 
 import React from 'react';
 import { Compass, Layers, ShieldCheck, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { PillButton, SectionEyebrow } from '../components/ui/Primitives';
+import { GeometricCharacterRig } from '../components/mascot/GeometricCharacterRig';
+import { BentoMediaShowcase } from '../components/sections/BentoMediaShowcase';
 import { YourTurnSection } from '../components/sections/YourTurnSection';
 import { useApiData } from '../hooks/useStudioHooks';
 import { contentApi } from '../services/StudioApiServices';
@@ -21,7 +21,7 @@ const HABITS = [
     index: '01',
     icon: Compass,
     title: 'Bold — We design to be noticed.',
-    body: 'Safe work disappears in a noisy feed. We push distinct geometry, confident typography, and unforgettable palettes grounded in clear strategy — never loud for the sake of it, always intentional.',
+    body: 'Safe work disappears in a noisy feed. We push distinct craft, confident typography, and unforgettable palettes grounded in clear strategy — never loud for the sake of it, always intentional.',
     accent: 'bg-[#F7F2EC] text-[#211D1D]',
   },
   {
@@ -46,16 +46,16 @@ export function StudioPage() {
 
   return (
     <main>
-      {/* Hero */}
-      <section className="diagonal-maroon-band bg-[#8A1E2D] text-[#F7F2EC] pt-32 sm:pt-36 pb-20 sm:pb-24 px-5 sm:px-8 lg:px-14">
-        <div className="relative z-10 max-w-[1440px] mx-auto space-y-12">
-          <div className="max-w-4xl space-y-5">
+      {/* Hero with Official Eye-Tracking 3D Character */}
+      <section className="relative bg-[#8A1E2D] text-[#F7F2EC] pt-32 sm:pt-36 pb-0 px-5 sm:px-8 lg:px-14 overflow-x-clip">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-7 pb-12 lg:pb-20 space-y-6">
             <SectionEyebrow label="Studio" tone="maroon" />
             <motion.h1
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: MOTION_PRESETS.easeEditorial }}
-              className="display-tight text-[clamp(2.8rem,7.2vw,6.2rem)] leading-[0.9]"
+              transition={{ duration: 0.65, ease: MOTION_PRESETS.easeEditorial }}
+              className="display-tight text-[clamp(2.8rem,6.5vw,5.8rem)] leading-[0.9]"
             >
               Craft built inside
               <br />
@@ -64,24 +64,30 @@ export function StudioPage() {
             <p className="text-lg sm:text-xl text-[#F7F2EC]/88 max-w-2xl leading-relaxed">
               Branding, graphic design, and video editing under one roof — so your logo, packaging, social posts, and films feel unmistakably like the same bold voice.
             </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <PillButton variant="white" size="md" onClick={() => openInquiry('Brand Identity')}>
+                Start a Project
+              </PillButton>
+              <PillButton variant="gold" size="md" to="/work">
+                Explore Work
+              </PillButton>
+            </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: MOTION_PRESETS.easeEditorial }}
-            className="rounded-[28px] overflow-hidden border-2 border-[#C49B56]/40 shadow-2xl"
-          >
-            <img
-              src="/assets/mascot/studio-scene.jpg"
-              alt="Narad Studio creative workspace illustration"
-              className="w-full h-auto max-h-[620px] object-cover"
-            />
-          </motion.div>
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-[80vw] max-w-[430px] aspect-square">
+              <GeometricCharacterRig
+                expression="hero"
+                trackCursor
+                enableEyeTrack
+                className="w-full h-full"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Sticky Stacking Habit Cards (FuzzPro Signature!) */}
+      {/* Sticky Stacking Habit Cards */}
       <section className="bg-[#211D1D] text-[#F7F2EC] py-24 sm:py-32 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1200px] mx-auto">
           <div className="mb-14 sm:mb-20 space-y-4">
@@ -124,7 +130,10 @@ export function StudioPage() {
         </div>
       </section>
 
-      {/* Services Breakdown */}
+      {/* Bento Video & Image Showcase ("Craft across every medium.") */}
+      <BentoMediaShowcase />
+
+      {/* Full Capabilities Breakdown */}
       <section className="bg-[#F7F2EC] text-[#211D1D] py-24 sm:py-32 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1440px] mx-auto space-y-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -143,10 +152,10 @@ export function StudioPage() {
             {(services || []).map((svc, idx) => (
               <motion.div
                 key={svc.slug}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={MOTION_PRESETS.viewportOnce}
-                transition={{ duration: 0.5, delay: idx * 0.05 }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
                 className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
               >
                 <div className="lg:col-span-5 flex gap-5 items-baseline">

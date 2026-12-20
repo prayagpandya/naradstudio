@@ -164,6 +164,17 @@ class InquiryController extends BaseController {
   });
 }
 
+function createInquiryRouter(controller) {
+  const router = express.Router();
+  router.get('/health', controller.health);
+  router.post('/inquiries', validateRequest(createInquirySchema), controller.createInquiry);
+  router.get('/inquiries', controller.listInquiries);
+  router.patch('/inquiries/:id/status', validateRequest(updateStatusSchema), controller.updateStatus);
+  router.post('/newsletter', validateRequest(newsletterSchema), controller.subscribe);
+  router.post('/events/whatsapp-click', validateRequest(eventSchema), controller.trackWhatsapp);
+  return router;
+}
+
 class InquiryMicroservice {
   constructor() {
     this.config = EnvConfig.getInstance();
@@ -192,15 +203,7 @@ class InquiryMicroservice {
     this.app.use(correlationIdMiddleware);
     this.app.use(createAccessLogger(this.logger));
 
-    const router = express.Router();
-    router.get('/health', controller.health);
-    router.post('/inquiries', validateRequest(createInquirySchema), controller.createInquiry);
-    router.get('/inquiries', controller.listInquiries);
-    router.patch('/inquiries/:id/status', validateRequest(updateStatusSchema), controller.updateStatus);
-    router.post('/newsletter', validateRequest(newsletterSchema), controller.subscribe);
-    router.post('/events/whatsapp-click', validateRequest(eventSchema), controller.trackWhatsapp);
-
-    this.app.use('/api/v1', router);
+    this.app.use('/api/v1', createInquiryRouter(controller));
     this.app.use(notFoundHandler);
     this.app.use(createErrorHandler(this.logger));
 
@@ -227,5 +230,12 @@ if (require.main === module) {
     process.exit(1);
   });
 }
+
+InquiryMicroservice.InquiryRepository = InquiryRepository;
+InquiryMicroservice.NewsletterRepository = NewsletterRepository;
+InquiryMicroservice.InteractionEventRepository = InteractionEventRepository;
+InquiryMicroservice.InquiryService = InquiryService;
+InquiryMicroservice.InquiryController = InquiryController;
+InquiryMicroservice.createInquiryRouter = createInquiryRouter;
 
 module.exports = InquiryMicroservice;

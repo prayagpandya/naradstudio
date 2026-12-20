@@ -1,11 +1,9 @@
 /**
- * @fileoverview Dark Charcoal Footer — EXACT FuzzPro proportions & coordinates:
- * - Top row: Left 3-column directory (`PAGES`, `FOLLOW`, `SAY HELLO` with 36px headings)
- *   + Right `STUDIO NOTES` (`448px` wide, horizontal outline pill input + white `SIGN UP ↗` pill)
- * - Bottom massive `NARAD` display wordmark with EXACT FuzzPro coordinates for:
- *   - 3 cursor-nudged peeking GeometricCharacterRig heads (`24%/13%`, `50.5%/75%`, `89%/12%`)
- *   - 2 spiky 24-point starburst stickers (`HEADS WILL TURN.` at `13%/82%`, `SAY HI.` at `73%/81%`)
- * - Bottom legal bar
+ * @fileoverview Dark Charcoal Footer — Polished per user screenshot:
+ * - Giant `NARAD` wordmark in **Studio Gold (`#C49B56`)**!
+ * - Removed excess blank space above `NARAD` so the top 2 stickers sit playfully right on `N` and `D`!
+ * - Bottom-center Eyes Pill shifted lower & sleeker so the letter `R` in `NARAD` is 100% crisp & clear!
+ * - Updated starburst seal colors so they pop starkly against the Gold `NARAD` wordmark.
  */
 
 import React, { useState } from 'react';
@@ -41,8 +39,7 @@ export function Footer() {
     <footer className="relative z-10 bg-[#141111] text-[#F7F2EC] pt-20 sm:pt-24 pb-8 px-5 sm:px-8 lg:px-11 overflow-hidden">
       <div className="max-w-[1600px] mx-auto">
         {/* Top Row: Left 3-Column Directory + Right Newsletter */}
-        <div className="flex flex-col lg:flex-row justify-between items-start gap-14 pb-16 sm:pb-20">
-          {/* Left 3 Columns */}
+        <div className="flex flex-col lg:flex-row justify-between items-start gap-14 pb-12 sm:pb-16">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-10 sm:gap-16 lg:gap-[72px]">
             <div>
               <h3 className="display-tight text-[28px] sm:text-[36px] text-[#F7F2EC] mb-5">Pages</h3>
@@ -101,7 +98,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Right Newsletter (`448px` wide like FuzzPro) */}
+          {/* Right Newsletter */}
           <div className="w-full lg:w-[448px] space-y-4">
             <h3 className="display-tight text-[28px] sm:text-[36px] text-[#F7F2EC]">Studio Notes</h3>
             <p className="text-[16px] sm:text-[17px] text-[#F7F2EC]/75">
@@ -135,15 +132,15 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Massive Wordmark + 3 CREATIVE, DISTINCT Peeking Character Stickers & Badges */}
-        <div className="relative w-full aspect-[2.3/1] min-h-[190px] sm:min-h-[300px] lg:min-h-[420px] flex items-end justify-center select-none my-4 sm:my-6">
-          {/* Creative Badge 1 (Top-Left): Studio Gold Vinyl Disc Sticker + "HEY!" Bubble */}
+        {/* Tight, Balanced Gold `NARAD` Wordmark + Grounded Creative Stickers (ZERO huge blank gap!) */}
+        <div className="relative w-full pt-14 sm:pt-20 lg:pt-24 pb-10 sm:pb-12 flex items-end justify-center select-none">
+          {/* Top-Left Sticker: Lowered right onto the shoulder of 'N' / 'A' */}
           <motion.div
-            whileHover={{ y: -12, rotate: -2, scale: 1.06 }}
+            whileHover={{ y: -10, rotate: -3, scale: 1.06 }}
             transition={{ type: 'spring', stiffness: 280, damping: 18 }}
-            className="hidden sm:block absolute left-[14%] lg:left-[18%] top-[2%] lg:top-[5%] w-[12.5%] max-w-[162px] -rotate-[10deg] z-20"
+            className="hidden sm:block absolute left-[12%] lg:left-[18%] top-2 sm:top-4 lg:top-8 w-[12%] max-w-[148px] -rotate-[10deg] z-20"
           >
-            <div className="relative aspect-square rounded-full bg-[#C49B56] p-2 shadow-2xl border-4 border-[#F7F2EC]">
+            <div className="relative aspect-square rounded-full bg-[#C49B56] p-1.5 shadow-2xl border-[3.5px] border-[#F7F2EC]">
               <div className="w-full h-full rounded-full overflow-hidden bg-[#F7F2EC]">
                 <img
                   src="/assets/mascot/narad-character.png"
@@ -158,13 +155,38 @@ export function Footer() {
             </div>
           </motion.div>
 
-          {/* Creative Badge 2 (Bottom-Center): Maroon Pill Eyes Cutout */}
+          {/* Top-Right Sticker: Lowered right onto the shoulder of 'D' */}
           <motion.div
-            whileHover={{ y: -12, rotate: 0, scale: 1.06 }}
+            whileHover={{ y: -10, rotate: 3, scale: 1.06 }}
             transition={{ type: 'spring', stiffness: 280, damping: 18 }}
-            className="hidden sm:block absolute left-1/2 -translate-x-1/2 bottom-[2%] w-[16%] max-w-[210px] rotate-[4deg] z-20"
+            className="hidden sm:block absolute right-[6%] lg:right-[10%] top-0 sm:top-2 lg:top-6 w-[12%] max-w-[152px] rotate-[10deg] z-20"
           >
-            <div className="relative h-[74px] sm:h-[88px] lg:h-[96px] rounded-full bg-[#8A1E2D] border-4 border-[#C49B56] shadow-2xl overflow-hidden">
+            <div className="bg-[#F7F2EC] p-2 pb-4 rounded-2xl shadow-2xl border border-[#211D1D]/20">
+              <div className="relative aspect-square rounded-xl overflow-hidden bg-[#211D1D]">
+                <img
+                  src="/assets/mascot/narad-character.png"
+                  alt="Narad Studio video editing director"
+                  className="w-full h-full object-cover object-[50%_36%] scale-[1.3] -scale-x-[1.3]"
+                  draggable="false"
+                />
+                <span className="absolute top-1.5 right-1.5 inline-flex items-center gap-1 rounded-full bg-[#141111]/85 px-1.5 py-0.5 text-[8px] font-mono text-[#F7F2EC]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C49B56] animate-pulse" />
+                  REC
+                </span>
+              </div>
+              <p className="mt-1 text-center font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#211D1D]">
+                Action!
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Bottom-Center Eyes Pill — shifted LOWER so the letter 'R' in NARAD is 100% crisp & clear! */}
+          <motion.div
+            whileHover={{ y: -8, rotate: 0, scale: 1.06 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 18 }}
+            className="hidden sm:block absolute left-[48%] -translate-x-1/2 bottom-0 sm:bottom-1 w-[13.5%] max-w-[170px] rotate-[3deg] z-20"
+          >
+            <div className="relative h-[52px] sm:h-[64px] lg:h-[72px] rounded-full bg-[#8A1E2D] border-[3px] border-[#F7F2EC] shadow-2xl overflow-hidden">
               <img
                 src="/assets/mascot/narad-character.png"
                 alt="Narad Studio eyes peek"
@@ -174,43 +196,18 @@ export function Footer() {
             </div>
           </motion.div>
 
-          {/* Creative Badge 3 (Top-Right): Minimal Cinema Polaroid Card with REC Dot */}
-          <motion.div
-            whileHover={{ y: -12, rotate: 3, scale: 1.06 }}
-            transition={{ type: 'spring', stiffness: 280, damping: 18 }}
-            className="hidden sm:block absolute right-[5%] lg:right-[7%] top-[0%] lg:top-[3%] w-[13%] max-w-[168px] rotate-[10deg] z-20"
-          >
-            <div className="bg-[#F7F2EC] p-2 pb-5 rounded-2xl shadow-2xl border border-[#211D1D]/20">
-              <div className="relative aspect-square rounded-xl overflow-hidden bg-[#211D1D]">
-                <img
-                  src="/assets/mascot/narad-character.png"
-                  alt="Narad Studio video editing director"
-                  className="w-full h-full object-cover object-[50%_36%] scale-[1.3] -scale-x-[1.3]"
-                  draggable="false"
-                />
-                <span className="absolute top-1.5 right-1.5 inline-flex items-center gap-1 rounded-full bg-[#141111]/80 px-1.5 py-0.5 text-[8px] font-mono text-[#F7F2EC]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C49B56] animate-pulse" />
-                  REC
-                </span>
-              </div>
-              <p className="mt-1.5 text-center font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#211D1D]">
-                Action!
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Starburst 1: Bottom-Left (Gold w/ Charcoal text per brand contrast rules!) */}
-          <div className="hidden md:block absolute left-[6%] lg:left-[10%] bottom-[8%] z-30 animate-float-slow">
-            <StarburstBadge text="HEADS WILL TURN." fill="#C49B56" textColor="#211D1D" size={124} rotate={-12} />
+          {/* Starburst 1: Soft Cream w/ Charcoal text (pops crisply against Gold 'N'!) */}
+          <div className="hidden md:block absolute left-[5%] lg:left-[8%] bottom-10 sm:bottom-14 z-30 animate-float-slow">
+            <StarburstBadge text="HEADS WILL TURN." fill="#F7F2EC" textColor="#211D1D" size={114} rotate={-12} />
           </div>
 
-          {/* Starburst 2: Bottom-Right (Maroon w/ White text) */}
-          <div className="hidden md:block absolute right-[12%] lg:right-[18%] bottom-[8%] z-30">
-            <StarburstBadge text="SAY HI." fill="#8A1E2D" textColor="#F7F2EC" size={114} rotate={12} />
+          {/* Starburst 2: Narad Maroon w/ White text (pops crisply against Gold 'D'!) */}
+          <div className="hidden md:block absolute right-[10%] lg:right-[14%] bottom-10 sm:bottom-14 z-30">
+            <StarburstBadge text="SAY HI." fill="#8A1E2D" textColor="#F7F2EC" size={108} rotate={12} />
           </div>
 
-          {/* Giant Display Wordmark */}
-          <span className="display-wordmark relative z-10 text-[#F7F2EC] text-[clamp(4.4rem,22vw,22rem)] leading-[0.82] tracking-[-0.055em] text-center">
+          {/* Massive STUDIO GOLD `NARAD` Wordmark */}
+          <span className="display-wordmark relative z-10 text-[#C49B56] text-[clamp(4.4rem,21vw,21rem)] leading-[0.84] tracking-[-0.055em] text-center">
             NARAD
           </span>
         </div>

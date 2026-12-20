@@ -122,6 +122,16 @@ class CareersController extends BaseController {
   });
 }
 
+function createCareersRouter(controller) {
+  const router = express.Router();
+  router.get('/health', controller.health);
+  router.get('/jobs', controller.listJobs);
+  router.get('/jobs/:slug', controller.getJob);
+  router.post('/applications', validateRequest(applicationSchema), controller.apply);
+  router.get('/applications', controller.listApplications);
+  return router;
+}
+
 class CareersMicroservice {
   constructor() {
     this.config = EnvConfig.getInstance();
@@ -154,14 +164,7 @@ class CareersMicroservice {
     this.app.use(correlationIdMiddleware);
     this.app.use(createAccessLogger(this.logger));
 
-    const router = express.Router();
-    router.get('/health', controller.health);
-    router.get('/jobs', controller.listJobs);
-    router.get('/jobs/:slug', controller.getJob);
-    router.post('/applications', validateRequest(applicationSchema), controller.apply);
-    router.get('/applications', controller.listApplications);
-
-    this.app.use('/api/v1', router);
+    this.app.use('/api/v1', createCareersRouter(controller));
     this.app.use(notFoundHandler);
     this.app.use(createErrorHandler(this.logger));
 
@@ -188,5 +191,11 @@ if (require.main === module) {
     process.exit(1);
   });
 }
+
+CareersMicroservice.JobRoleRepository = JobRoleRepository;
+CareersMicroservice.JobApplicationRepository = JobApplicationRepository;
+CareersMicroservice.CareersService = CareersService;
+CareersMicroservice.CareersController = CareersController;
+CareersMicroservice.createCareersRouter = createCareersRouter;
 
 module.exports = CareersMicroservice;

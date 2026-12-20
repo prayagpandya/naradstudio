@@ -1,12 +1,13 @@
 /**
- * @fileoverview About Page — Mission, Brand Voice, Team Crew, FAQ Accordion,
- * and live MERN Microservices Platform Health status.
+ * @fileoverview About Page — Mission, Official 3D Character Hero, Brand Voice,
+ * Team Crew, interactive FAQ Accordion, and live Microservices Health indicator.
  */
 
 import React, { useState } from 'react';
 import { Activity } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { AccordionItem, SectionEyebrow, PillButton } from '../components/ui/Primitives';
+import { GeometricCharacterRig } from '../components/mascot/GeometricCharacterRig';
 import { YourTurnSection } from '../components/sections/YourTurnSection';
 import { useApiData } from '../hooks/useStudioHooks';
 import { contentApi } from '../services/StudioApiServices';
@@ -38,45 +39,56 @@ export function AboutPage() {
 
   return (
     <main>
-      {/* Hero */}
-      <section className="diagonal-maroon-band bg-[#8A1E2D] text-[#F7F2EC] pt-32 sm:pt-40 pb-24 px-5 sm:px-8 lg:px-14">
-        <div className="relative z-10 max-w-[1440px] mx-auto space-y-8">
-          <SectionEyebrow label="About" tone="maroon" />
-          <motion.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: MOTION_PRESETS.easeEditorial }}
-            className="display-tight text-[clamp(2.8rem,7vw,6.2rem)] leading-[0.92] max-w-5xl"
-          >
-            Built to make brands <span className="text-[#C49B56]">unmistakable.</span>
-          </motion.h1>
-          <p className="text-lg sm:text-2xl text-[#F7F2EC]/88 max-w-3xl leading-relaxed">
-            Our mission is to give businesses, startups, and creators a bold visual and video identity — through graphic design, video editing, and complete brand systems — so they are remembered, not just seen.
-          </p>
+      {/* Hero with Official Eye-Tracking 3D Character */}
+      <section className="relative bg-[#8A1E2D] text-[#F7F2EC] pt-32 sm:pt-36 pb-0 px-5 sm:px-8 lg:px-14 overflow-x-clip">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-7 pb-12 lg:pb-20 space-y-6">
+            <SectionEyebrow label="About" tone="maroon" />
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: MOTION_PRESETS.easeEditorial }}
+              className="display-tight text-[clamp(2.8rem,6.6vw,5.8rem)] leading-[0.92]"
+            >
+              Built to make brands <span className="text-[#C49B56]">unmistakable.</span>
+            </motion.h1>
+            <p className="text-lg sm:text-xl text-[#F7F2EC]/88 max-w-2xl leading-relaxed">
+              Our mission is to give businesses, startups, and creators a bold visual and video identity — through graphic design, video editing, and complete brand systems — so they are remembered, not just seen.
+            </p>
+            <PillButton variant="gold" onClick={() => openInquiry('Brand Identity')}>
+              Work With Us
+            </PillButton>
+          </div>
+
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-[78vw] max-w-[400px] aspect-square">
+              <GeometricCharacterRig
+                expression="hero"
+                trackCursor
+                enableEyeTrack
+                className="w-full h-full"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Brand Voice & Personality */}
       <section className="bg-[#211D1D] text-[#F7F2EC] py-24 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1440px] mx-auto space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <SectionEyebrow label="How We Sound" tone="maroon" className="mb-3" />
-              <h2 className="display-tight text-4xl sm:text-5xl">Our brand voice.</h2>
-            </div>
-            <PillButton variant="gold" onClick={() => openInquiry('Brand Identity')}>
-              Work With Us
-            </PillButton>
+          <div>
+            <SectionEyebrow label="How We Sound" tone="maroon" className="mb-3" />
+            <h2 className="display-tight text-4xl sm:text-5xl">Our brand voice.</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {VOICE_PILLARS.map((v, idx) => (
               <motion.div
                 key={v.title}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={MOTION_PRESETS.viewportOnce}
-                transition={{ duration: 0.5, delay: idx * 0.07 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
                 className="rounded-[24px] bg-[#2E2929] border border-[#F7F2EC]/10 p-8 space-y-3"
               >
                 <span className="font-mono text-xs font-bold text-[#C49B56]">0{idx + 1}</span>
@@ -104,10 +116,10 @@ export function AboutPage() {
               return (
                 <motion.article
                   key={member.name}
-                  initial={{ opacity: 0, y: 26 }}
+                  initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={MOTION_PRESETS.viewportOnce}
-                  transition={{ duration: 0.5, delay: idx * 0.07 }}
+                  transition={{ duration: 0.45, delay: idx * 0.06 }}
                   className="rounded-[24px] bg-white border border-[#211D1D]/10 p-7 flex flex-col justify-between gap-6 hover:-translate-y-1 transition-transform shadow-sm"
                 >
                   <div
@@ -133,7 +145,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Interactive FAQ Accordion (FuzzPro Contact Style) */}
+      {/* Interactive FAQ Accordion */}
       <section className="bg-[#EFE7DD] text-[#211D1D] py-24 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[980px] mx-auto space-y-10">
           <div className="space-y-3">
@@ -155,7 +167,6 @@ export function AboutPage() {
             ))}
           </div>
 
-          {/* Live Platform Health Strip (transparent microservices observability) */}
           {health?.services && (
             <div className="pt-8">
               <div className="rounded-2xl bg-[#211D1D] text-[#F7F2EC] p-5 sm:px-7 flex flex-wrap items-center justify-between gap-4 text-xs">

@@ -1,18 +1,27 @@
 /**
- * @fileoverview Careers Page — open roles listing hydrated from Careers Microservice (Port 5003),
- * department filtering, and interactive job application modal wired to POST /api/v1/applications.
+ * @fileoverview Careers Page — FuzzPro editorial rhythm with official 3D character,
+ * Culture & Perks cards, filterable Open Roles hydrated from Careers Microservice,
+ * and validated application modal.
  */
 
 import React, { useState } from 'react';
-import { ArrowUpRight, MapPin, Briefcase, X, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ArrowUpRight, MapPin, Briefcase, X, CheckCircle2, AlertCircle, Sparkles, Globe, Zap, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SectionEyebrow } from '../components/ui/Primitives';
+import { GeometricCharacterRig } from '../components/mascot/GeometricCharacterRig';
 import { YourTurnSection } from '../components/sections/YourTurnSection';
 import { useApiData } from '../hooks/useStudioHooks';
 import { careersApi } from '../services/StudioApiServices';
 import { MOTION_PRESETS } from '../core/BrandConfig';
 
 const DEPARTMENTS = ['All', 'Design', 'Video', 'Growth', 'AI'];
+
+const PERKS = [
+  { icon: Sparkles, title: 'Portfolio-Worthy Craft', body: 'Work on bold, identity-led projects you will genuinely love to showcase.' },
+  { icon: Globe, title: 'Flexible & Remote', body: 'Output matters more than seat time. Work seamlessly from anywhere in India or abroad.' },
+  { icon: Zap, title: 'Direct Founder Access', body: 'Zero telephone-game layers. Present and ship straight with creative directors.' },
+  { icon: Heart, title: 'Fast Creative Growth', body: 'Master branding, motion, and modern AI pipelines side by side.' },
+];
 
 export function CareersPage() {
   const [department, setDepartment] = useState('All');
@@ -55,21 +64,50 @@ export function CareersPage() {
 
   return (
     <main>
-      {/* Hero */}
-      <section className="diagonal-maroon-band bg-[#8A1E2D] text-[#F7F2EC] pt-32 sm:pt-40 pb-24 px-5 sm:px-8 lg:px-14">
-        <div className="relative z-10 max-w-[1440px] mx-auto space-y-6">
-          <SectionEyebrow label="Careers" tone="maroon" />
-          <motion.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: MOTION_PRESETS.easeEditorial }}
-            className="display-tight text-[clamp(2.8rem,7.2vw,6.2rem)] leading-[0.92] max-w-4xl"
-          >
-            Come make brands people <span className="text-[#C49B56]">remember.</span>
-          </motion.h1>
-          <p className="text-lg sm:text-xl text-[#F7F2EC]/88 max-w-2xl leading-relaxed">
-            No bloated bureaucracy, no cookie-cutter templates. We hire sharp designers, rhythmic editors, strategists, and builders who obsess over craft.
-          </p>
+      {/* Hero with Official Eye-Tracking 3D Character */}
+      <section className="relative bg-[#8A1E2D] text-[#F7F2EC] pt-32 sm:pt-36 pb-0 px-5 sm:px-8 lg:px-14 overflow-x-clip">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-7 pb-12 lg:pb-20 space-y-6">
+            <SectionEyebrow label="Careers" tone="maroon" />
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: MOTION_PRESETS.easeEditorial }}
+              className="display-tight text-[clamp(2.8rem,6.6vw,5.8rem)] leading-[0.92]"
+            >
+              Come make brands people <span className="text-[#C49B56]">remember.</span>
+            </motion.h1>
+            <p className="text-lg sm:text-xl text-[#F7F2EC]/88 max-w-2xl leading-relaxed">
+              No bloated bureaucracy, no cookie-cutter templates. We hire sharp designers, rhythmic editors, strategists, and builders who obsess over craft.
+            </p>
+          </div>
+
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-[78vw] max-w-[390px] aspect-square">
+              <GeometricCharacterRig
+                expression="hero"
+                trackCursor
+                enableEyeTrack
+                className="w-full h-full"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Studio Culture & Perks */}
+      <section className="bg-[#211D1D] text-[#F7F2EC] py-20 px-5 sm:px-8 lg:px-14">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {PERKS.map((perk) => {
+            const Icon = perk.icon;
+            return (
+              <div key={perk.title} className="rounded-[22px] bg-[#2E2929] border border-[#F7F2EC]/10 p-7 space-y-3">
+                <Icon className="w-6 h-6 text-[#C49B56]" />
+                <h3 className="display-tight text-xl text-[#F7F2EC]">{perk.title}</h3>
+                <p className="text-sm text-[#F7F2EC]/74 leading-relaxed">{perk.body}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -111,9 +149,9 @@ export function CareersPage() {
               {(jobs || []).map((job, idx) => (
                 <motion.article
                   key={job.slug}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: idx * 0.06 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
                   className="rounded-[24px] bg-white border border-[#211D1D]/10 p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:border-[#8A1E2D] hover:shadow-lg transition-all"
                 >
                   <div className="space-y-3 max-w-2xl">

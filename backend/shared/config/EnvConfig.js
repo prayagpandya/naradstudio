@@ -3,6 +3,7 @@
  * Centralizes environment parsing, defaults, and typed access across all services.
  */
 
+const os = require('os');
 const path = require('path');
 const dotenv = require('dotenv');
 
@@ -22,10 +23,14 @@ class EnvConfig {
 
     this.nodeEnv = process.env.NODE_ENV || 'development';
     this.isProduction = this.nodeEnv === 'production';
+    this.isVercel = Boolean(process.env.VERCEL);
 
     this.dbMode = (process.env.DB_MODE || 'auto').toLowerCase();
     this.mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/narad_studio';
-    this.dataDir = path.resolve(__dirname, '../../.data');
+    // On Vercel serverless, the app bundle directory is read-only — write fallback JSON safely to /tmp
+    this.dataDir = this.isVercel
+      ? path.join(os.tmpdir(), 'narad-studio-data')
+      : path.resolve(__dirname, '../../.data');
 
     this.gateway = {
       port: Number(process.env.GATEWAY_PORT) || 5000,

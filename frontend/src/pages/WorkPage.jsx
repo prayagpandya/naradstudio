@@ -1,6 +1,6 @@
 /**
- * @fileoverview Work Page — mirroring FuzzPro's /work page with inline pill mascot cutout
- * in the Maroon hero + filterable 2-column editorial portfolio grid.
+ * @fileoverview Work Page — FuzzPro `/work` layout with inline 3D character pill cutout,
+ * the new `"Craft across every medium."` Bento Video & Image Showcase, and filterable portfolio grid.
  */
 
 import React, { useState } from 'react';
@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { SectionEyebrow } from '../components/ui/Primitives';
+import { BentoMediaShowcase } from '../components/sections/BentoMediaShowcase';
 import { YourTurnSection } from '../components/sections/YourTurnSection';
 import { useApiData } from '../hooks/useStudioHooks';
 import { contentApi } from '../services/StudioApiServices';
@@ -25,23 +26,23 @@ export function WorkPage() {
 
   return (
     <main>
-      {/* Hero */}
-      <section className="diagonal-maroon-band bg-[#8A1E2D] text-[#F7F2EC] pt-32 sm:pt-40 pb-20 sm:pb-24 px-5 sm:px-8 lg:px-14">
+      {/* Hero with Official 3D Character Inline Pill Cutout */}
+      <section className="relative bg-[#8A1E2D] text-[#F7F2EC] pt-32 sm:pt-40 pb-20 sm:pb-24 px-5 sm:px-8 lg:px-14 overflow-x-clip">
         <div className="relative z-10 max-w-[1440px] mx-auto space-y-8">
           <SectionEyebrow label="Work" tone="maroon" />
           <motion.h1
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: MOTION_PRESETS.easeEditorial }}
-            className="display-tight text-[clamp(2.8rem,7.6vw,6.8rem)] leading-[0.92]"
+            transition={{ duration: 0.65, ease: MOTION_PRESETS.easeEditorial }}
+            className="display-tight text-[clamp(2.8rem,7.2vw,6.4rem)] leading-[0.92]"
           >
             <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span>Work we&apos;re</span>
-              <span className="inline-block w-[86px] h-[44px] sm:w-[138px] sm:h-[68px] rounded-full overflow-hidden border-2 border-[#C49B56] bg-[#F7F2EC] shadow-xl">
+              <span className="inline-block w-[92px] h-[46px] sm:w-[148px] sm:h-[72px] rounded-full overflow-hidden border-2 border-[#C49B56] bg-[#F7F2EC] shadow-xl">
                 <img
                   src="/assets/mascot/narad-character.png"
                   alt=""
-                  className="w-full h-full object-cover object-[50%_46%] scale-[1.4]"
+                  className="w-full h-full object-cover object-[50%_46%] scale-[1.45]"
                 />
               </span>
             </span>
@@ -71,9 +72,17 @@ export function WorkPage() {
         </div>
       </section>
 
-      {/* 2-Column Editorial Project Grid */}
+      {/* Bento Video & Image Showcase ("Craft across every medium.") */}
+      <BentoMediaShowcase />
+
+      {/* 2-Column Editorial Case Study Grid */}
       <section className="bg-[#F7F2EC] text-[#211D1D] py-20 sm:py-28 px-5 sm:px-8 lg:px-14">
-        <div className="max-w-[1440px] mx-auto">
+        <div className="max-w-[1440px] mx-auto space-y-12">
+          <div className="space-y-2">
+            <SectionEyebrow label="Case Studies" tone="dark" />
+            <h2 className="display-tight text-4xl sm:text-5xl">Selected Projects.</h2>
+          </div>
+
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
               {[1, 2, 3, 4].map((n) => (
@@ -100,9 +109,9 @@ export function WorkPage() {
               {projects.map((project, idx) => (
                 <motion.article
                   key={project.slug}
-                  initial={{ opacity: 0, y: 28 }}
+                  initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: idx * 0.06, ease: MOTION_PRESETS.easeEditorial }}
+                  transition={{ duration: 0.45, delay: idx * 0.05, ease: MOTION_PRESETS.easeEditorial }}
                 >
                   <Link to={`/work/${project.slug}`} className="group block space-y-4">
                     <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden bg-[#211D1D] border border-[#211D1D]/8 shadow-sm">
@@ -117,9 +126,9 @@ export function WorkPage() {
                       </span>
                     </div>
                     <div className="flex items-baseline justify-between gap-4 pt-1">
-                      <h2 className="display-tight text-3xl text-[#211D1D] group-hover:text-[#8A1E2D] transition-colors">
+                      <h3 className="display-tight text-3xl text-[#211D1D] group-hover:text-[#8A1E2D] transition-colors">
                         {project.title}
-                      </h2>
+                      </h3>
                       <span className="text-xs font-display font-bold uppercase tracking-[0.14em] text-[#8A1E2D] shrink-0">
                         {project.category} · {project.year}
                       </span>

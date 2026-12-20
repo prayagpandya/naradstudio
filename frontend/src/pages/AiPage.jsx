@@ -1,12 +1,14 @@
 /**
- * @fileoverview AI Page — showcasing Narad Studio's ethical human-first AI creative workflows
- * hydrated live from GET /api/v1/ai.
+ * @fileoverview AI Page — Human Taste, AI Velocity with live eye-tracking 3D character,
+ * capabilities grid, Bento Video & Image Showcase, and Brand-Safety Guardrails.
  */
 
 import React from 'react';
 import { Sparkles, Cpu, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { PillButton, SectionEyebrow } from '../components/ui/Primitives';
+import { GeometricCharacterRig } from '../components/mascot/GeometricCharacterRig';
+import { BentoMediaShowcase } from '../components/sections/BentoMediaShowcase';
 import { YourTurnSection } from '../components/sections/YourTurnSection';
 import { useApiData } from '../hooks/useStudioHooks';
 import { contentApi } from '../services/StudioApiServices';
@@ -19,23 +21,23 @@ export function AiPage() {
 
   return (
     <main>
-      {/* Hero */}
-      <section className="diagonal-maroon-band bg-[#211D1D] text-[#F7F2EC] pt-32 sm:pt-40 pb-24 sm:pb-28 px-5 sm:px-8 lg:px-14 relative overflow-hidden">
+      {/* Hero with Live Eye-Tracking Official 3D Character */}
+      <section className="relative bg-[#211D1D] text-[#F7F2EC] pt-32 sm:pt-36 pb-0 px-5 sm:px-8 lg:px-14 overflow-x-clip">
         <div
-          className="pointer-events-none absolute -right-24 top-10 w-[440px] h-[440px] rounded-full border border-[#C49B56]/25 flex items-center justify-center"
+          className="pointer-events-none absolute -right-24 top-10 w-[420px] h-[420px] rounded-full border border-[#C49B56]/25 flex items-center justify-center"
           aria-hidden="true"
         >
           <div className="w-[70%] h-[70%] rounded-full border border-dashed border-[#8A1E2D]/60" />
         </div>
 
-        <div className="relative z-10 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-8 space-y-6">
+        <div className="relative z-10 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-7 pb-12 lg:pb-20 space-y-6">
             <SectionEyebrow label="AI" tone="maroon" />
             <motion.h1
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: MOTION_PRESETS.easeEditorial }}
-              className="display-tight text-[clamp(2.8rem,7.2vw,6.4rem)] leading-[0.9]"
+              transition={{ duration: 0.65, ease: MOTION_PRESETS.easeEditorial }}
+              className="display-tight text-[clamp(2.8rem,6.8vw,6rem)] leading-[0.9]"
             >
               Human taste.
               <br />
@@ -54,20 +56,16 @@ export function AiPage() {
             </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="lg:col-span-4 hidden lg:block"
-          >
-            <div className="rounded-[28px] overflow-hidden border border-[#C49B56]/40 bg-[#8A1E2D] shadow-2xl pt-4 px-2">
-              <img
-                src="/assets/mascot/narad-character.png"
-                alt="Narad Studio mascot exploring AI creative workflows"
-                className="w-full h-auto object-contain object-bottom"
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-[78vw] max-w-[420px] aspect-square">
+              <GeometricCharacterRig
+                expression="hero"
+                trackCursor
+                enableEyeTrack
+                className="w-full h-full"
               />
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -85,10 +83,10 @@ export function AiPage() {
             {(data?.capabilities || []).map((cap, idx) => (
               <motion.div
                 key={cap.index}
-                initial={{ opacity: 0, y: 26 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={MOTION_PRESETS.viewportOnce}
-                transition={{ duration: 0.5, delay: idx * 0.07 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
                 className="rounded-[24px] bg-white border border-[#211D1D]/10 p-8 sm:p-10 space-y-4 hover:border-[#8A1E2D] transition-colors group"
               >
                 <div className="flex items-center justify-between">
@@ -106,6 +104,12 @@ export function AiPage() {
           </div>
         </div>
       </section>
+
+      {/* Bento Video & Image Showcase */}
+      <BentoMediaShowcase
+        heading="AI-assisted worlds, human-finished craft."
+        subheading="Concepting, grading, motion, and brand-safe visual scaling across print and video."
+      />
 
       {/* Brand Safety & Ethics Strip */}
       <section className="bg-[#8A1E2D] text-[#F7F2EC] py-24 sm:py-28 px-5 sm:px-8 lg:px-14">
