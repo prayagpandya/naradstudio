@@ -1,0 +1,90 @@
+# Production Microservices Orchestration for Narad Studio (MERN Stack)
+# Usage: docker compose up --build
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: narad-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: narad-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  content-service:
+    build: ./backend
+    container_name: narad-content-service
+    command: node services/content-service/server.js
+    environment:
+      NODE_ENV: production
+      DB_MODE: mongo
+      MONGO_URI: mongodb://mongo:27017/narad_studio
+      CONTENT_SERVICE_PORT: 5001
+    depends_on:
+      - mongo
+    ports:
+      - "5001:5001"
+
+  inquiry-service:
+    build: ./backend
+    container_name: narad-inquiry-service
+    command: node services/inquiry-service/server.js
+    environment:
+      NODE_ENV: production
+      DB_MODE: mongo
+      MONGO_URI: mongodb://mongo:27017/narad_studio
+      INQUIRY_SERVICE_PORT: 5002
+    depends_on:
+      - mongo
+    ports:
+      - "5002:5002"
+
+  careers-service:
+    build: ./backend
+    container_name: narad-careers-service
+    command: node services/careers-service/server.js
+    environment:
+      NODE_ENV: production
+      DB_MODE: mongo
+      MONGO_URI: mongodb://mongo:27017/narad_studio
+      CAREERS_SERVICE_PORT: 5003
+    depends_on:
+      - mongo
+    ports:
+      - "5003:5003"
+
+  api-gateway:
+    build: ./backend
+    container_name: narad-api-gateway
+    command: node gateway/server.js
+    environment:
+      NODE_ENV: production
+      GATEWAY_PORT: 5000
+      CONTENT_SERVICE_URL: http://content-service:5001
+      INQUIRY_SERVICE_URL: http://inquiry-service:5002
+      CAREERS_SERVICE_URL: http://careers-service:5003
+      CORS_ORIGIN: http://localhost:80,http://localhost:5173
+    depends_on:
+      - content-service
+      - inquiry-service
+      - careers-service
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend
+    container_name: narad-frontend
+    depends_on:
+      - api-gateway
+    ports:
+      - "80:80"
+
+volumes:
+  mongo_data:

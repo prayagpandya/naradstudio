@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "f7e015c78b05ebdaca21dcfd",
+    "quote": "Narad Studio did not just hand us a logo — they rebuilt how every customer perceives Kaveri Coffee. Our first tin run vanished in eleven days.",
+    "author": "Rohan Deshmukh",
+    "role": "Founder",
+    "company": "Kaveri Roasters",
+    "initials": "RD",
+    "accentBg": "#8A1E2D",
+    "order": 1,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "e5667d95ba6039bc4368dda5",
+    "quote": "Their video editors understand pacing better than agencies twice their size. Our launch reels tripled organic reach while staying strictly on-brand.",
+    "author": "Meera Nair",
+    "role": "Head of Brand",
+    "company": "Velox Mobility",
+    "initials": "MN",
+    "accentBg": "#211D1D",
+    "order": 2,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "c73bc1e9c7549e0c043d21a6",
+    "quote": "Bold, clear, and absurdly reliable. Every deck, post template, and AI campaign kit landed on brief and ahead of schedule.",
+    "author": "Arjun Kulkarni",
+    "role": "Co-Founder",
+    "company": "Arohan Pay",
+    "initials": "AK",
+    "accentBg": "#C49B56",
+    "order": 3,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  }
+]

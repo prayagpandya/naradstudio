@@ -1,0 +1,50 @@
+[
+  {
+    "_id": "7478cced44aaf725f115a7d9",
+    "name": "Kabir Mehta",
+    "role": "Founder & Creative Director",
+    "specialty": "Brand Strategy & Systems",
+    "bio": "Turns fuzzy founder ideas into bold, unforgettable visual marks and identity systems built to scale.",
+    "initials": "KM",
+    "accentColor": "#8A1E2D",
+    "order": 1,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "cb21184d5db41bcffc5dca75",
+    "name": "Ananya Joshi",
+    "role": "Lead Graphic Designer",
+    "specialty": "Typography, Print & Packaging",
+    "bio": "Obsessed with grid discipline, generous whitespace, and tactile print finishes that demand a second glance.",
+    "initials": "AJ",
+    "accentColor": "#211D1D",
+    "order": 2,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "fd18171113285f29e9f59ef5",
+    "name": "Vikram Rathod",
+    "role": "Head of Video & Motion",
+    "specialty": "Editing, Color & Kinetic Type",
+    "bio": "Cuts films by heartbeat and frames by geometry. Previously led post-production for high-growth D2C brands.",
+    "initials": "VR",
+    "accentColor": "#C49B56",
+    "order": 3,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "34d34fe116d94dcb1cca0f1f",
+    "name": "Diya Sharma",
+    "role": "Growth & AI Creative Lead",
+    "specialty": "Performance Ads & AI Pipelines",
+    "bio": "Connects sharp creative intuition with conversion data and custom AI workflows that multiply studio velocity.",
+    "initials": "DS",
+    "accentColor": "#8A1E2D",
+    "order": 4,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  }
+]

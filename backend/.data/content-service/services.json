@@ -1,0 +1,78 @@
+[
+  {
+    "_id": "38f67815e5632153b8250511",
+    "slug": "brand-identity",
+    "indexLabel": "01",
+    "title": "Brand Identity",
+    "dialLabel": "BRAND IDENTITY",
+    "shortDesc": "Logos, color architecture, typography systems, and complete brand guideline books built to stick in memory.",
+    "fullDesc": "We build the first impression your business makes — and the one people remember. From strategic positioning and interlocking marks to comprehensive guideline decks, every pixel earns its place.",
+    "deliverables": [
+      "Logo System & Monograms",
+      "Color & Typography Rules",
+      "Brand Guidelines PDF",
+      "Stationery & Signatures"
+    ],
+    "turnaround": "2–4 weeks",
+    "order": 1,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "c2e6975e192d19956be25e43",
+    "slug": "graphic-design",
+    "indexLabel": "02",
+    "title": "Graphic Design",
+    "dialLabel": "GRAPHIC DESIGN",
+    "shortDesc": "Packaging, social media systems, pitch decks, and print collateral with zero clutter and razor-sharp craft.",
+    "fullDesc": "Consistent design turns browsers into believers. We craft scalable post and carousel kits, investor decks, packaging sleeves, and high-converting ad creatives rooted in your visual system.",
+    "deliverables": [
+      "Social Media Kits (1080px / 9:16)",
+      "Packaging & Print Files",
+      "Pitch Decks & Proposals",
+      "Ad Creative Systems"
+    ],
+    "turnaround": "1–2 weeks",
+    "order": 2,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "cc09a73fff2ded1357a1a17b",
+    "slug": "video-editing",
+    "indexLabel": "03",
+    "title": "Video Editing",
+    "dialLabel": "VIDEO EDITING",
+    "shortDesc": "Scroll-stopping reels, YouTube documentaries, launch films, color grading, and confident motion titles.",
+    "fullDesc": "Motion multiplies attention. Our editing bays combine tight rhythm cuts, custom lower-thirds, punchy sound design, and cinema-grade color work built specifically to hold modern viewers.",
+    "deliverables": [
+      "Short-Form Reels & Shorts",
+      "Brand & Product Launch Films",
+      "YouTube Long-Form & Thumbnails",
+      "Motion Logos & Lower-Thirds"
+    ],
+    "turnaround": "48–72 hours per cut",
+    "order": 3,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "e07420e14fe1c2a7e82f2980",
+    "slug": "ai-and-growth",
+    "indexLabel": "04",
+    "title": "Growth & AI Creative",
+    "dialLabel": "GROWTH & AI",
+    "shortDesc": "Performance creative testing paired with ethical AI workflows that multiply output without losing soul.",
+    "fullDesc": "We pair human art direction with bespoke AI concepting, rapid variant generation, and paid-social testing loops so growing brands test smarter, launch faster, and scale winning hooks.",
+    "deliverables": [
+      "Creative Testing Sprints",
+      "Custom AI Style Systems",
+      "Hook & Script Frameworks",
+      "Monthly Retainer Studio"
+    ],
+    "turnaround": "Ongoing monthly sprints",
+    "order": 4,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  }
+]

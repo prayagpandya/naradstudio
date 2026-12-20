@@ -1,0 +1,17 @@
+{
+  "name": "narad-studio-platform",
+  "version": "1.0.0",
+  "description": "Narad Studio — Full-Stack MERN Microservices Agency Platform (Branding, Graphic Design & Video Editing)",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "node scripts/dev.js",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

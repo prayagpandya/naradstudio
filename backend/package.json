@@ -1,0 +1,26 @@
+{
+  "name": "narad-studio-backend",
+  "version": "1.0.0",
+  "description": "Narad Studio MERN Microservices Backend — API Gateway, Content Service, Inquiry Service, Careers Service",
+  "main": "orchestrator.js",
+  "scripts": {
+    "start": "node orchestrator.js",
+    "dev": "node orchestrator.js",
+    "start:gateway": "node gateway/server.js",
+    "start:content": "node services/content-service/server.js",
+    "start:inquiry": "node services/inquiry-service/server.js",
+    "start:careers": "node services/careers-service/server.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.9.5",
+    "zod": "^3.24.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

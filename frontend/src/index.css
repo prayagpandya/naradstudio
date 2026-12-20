@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Narad Studio Design System Tokens (Brand Guidelines v1.0 · Dec 2026)
+   Maroon 55% · Charcoal 20% · Soft Cream 20% · Studio Gold 5%
+   ========================================================================== */
+:root {
+  --narad-maroon: #8A1E2D;
+  --narad-maroon-dark: #681420;
+  --narad-maroon-deep: #4A0F18;
+  --narad-charcoal: #211D1D;
+  --narad-charcoal-soft: #2E2929;
+  --narad-charcoal-deep: #141111;
+  --narad-gold: #C49B56;
+  --narad-gold-light: #D9B675;
+  --narad-cream: #F7F2EC;
+  --narad-cream-soft: #EFE7DD;
+  --narad-white: #FFFFFF;
+
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body: 'Open Sans', system-ui, -apple-system, sans-serif;
+
+  --radius-card: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--narad-cream);
+    color: var(--narad-charcoal);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Display typography helpers echoing tight FuzzPro condensed rhythm in Poppins */
+.display-tight {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.display-wordmark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+
+/* Brand guideline diagonal band (echoing PDF Cover & Social Post Template) */
+.diagonal-maroon-band {
+  position: relative;
+  overflow: hidden;
+}
+.diagonal-maroon-band::after {
+  content: '';
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: -9%;
+  height: 22%;
+  background: var(--narad-maroon-dark);
+  transform: rotate(-3.5deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--narad-charcoal-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--narad-maroon);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--narad-gold);
+}
+
+/* Infinite opposite-direction client marquee (FuzzPro choreography) */
+@keyframes narad-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes narad-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: narad-marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: narad-marquee-right 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-shell:hover .marquee-track-left,
+.marquee-shell:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+/* Subtle pulsing ring for sticky WhatsApp float */
+@keyframes whatsapp-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse-ring {
+  animation: whatsapp-pulse 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Gentle geometric floating motion for decorative badges */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(4deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+/* Hide custom cursor on touch/coarse devices */
+@media (pointer: fine) {
+  .has-custom-cursor {
+    cursor: none;
+  }
+  .has-custom-cursor a,
+  .has-custom-cursor button,
+  .has-custom-cursor input,
+  .has-custom-cursor textarea,
+  .has-custom-cursor select {
+    cursor: none;
+  }
+}
+
+/* 3D Perspective container for menu drawer */
+.perspective-stage {
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+
+/* Focus visible accessibility ring */
+:focus-visible {
+  outline: 2px solid var(--narad-gold);
+  outline-offset: 3px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-left,
+  .marquee-track-right,
+  .whatsapp-pulse-ring,
+  .animate-float-slow {
+    animation: none;
+  }
+}

@@ -1,0 +1,236 @@
+[
+  {
+    "_id": "6264ef826c7fbc782f80ec36",
+    "slug": "kaveri-roasters",
+    "title": "Kaveri Roasters",
+    "client": "Kaveri Estate Coffee",
+    "category": "Packaging",
+    "year": "2026",
+    "tagline": "Specialty tins built to own the top shelf.",
+    "summary": "Complete brand identity, foil-embossed tin system, and launch film for an estate-grown Indian coffee house.",
+    "imageUrl": "/assets/work/work-kaveri.jpg",
+    "accentColor": "#8A1E2D",
+    "services": [
+      "Brand Identity",
+      "Packaging System",
+      "Art Direction",
+      "Launch Film"
+    ],
+    "brief": "Kaveri Estate needed to leap from wholesale beans to a flagship direct-to-consumer coffee brand across India and Europe without losing its southern estate roots.",
+    "craft": "We engineered a geometric crest, matte Narad Maroon cylindrical tins stamped with Studio Gold seals, modular cream sleeves for single-origin drops, and a 45-second macro pour-over launch cut.",
+    "result": "Sold out the initial 4,000-tin drop in 11 days and secured placement in 28 boutique cafés within two months of launch.",
+    "metrics": [
+      {
+        "label": "Drop Sellout",
+        "value": "11 Days"
+      },
+      {
+        "label": "Retail Stockists",
+        "value": "28+"
+      },
+      {
+        "label": "Repeat Buyers",
+        "value": "62%"
+      }
+    ],
+    "featured": true,
+    "order": 1,
+    "createdAt": "2026-12-20T10:12:52.025Z",
+    "updatedAt": "2026-12-20T10:12:52.025Z"
+  },
+  {
+    "_id": "ce6355447aef71d4eae7410c",
+    "slug": "velox-ev",
+    "title": "Velox Mobility",
+    "client": "Velox Urban EV",
+    "category": "Branding",
+    "year": "2026",
+    "tagline": "Electric confidence stripped of tech clichés.",
+    "summary": "Sharp geometric rebrand, motion toolkit, and launch campaign for a next-generation city electric scooter.",
+    "imageUrl": "/assets/work/work-velox.jpg",
+    "accentColor": "#211D1D",
+    "services": [
+      "Brand Strategy",
+      "Visual Identity",
+      "Motion System",
+      "Digital Design"
+    ],
+    "brief": "Most EV startups looked identical — neon blue gradients and stock skyline renders. Velox wanted unmistakable authority on the street and in investor rooms.",
+    "craft": "We forged an angular kinetic wordmark, charcoal matte hardware livery, precision gold light-trail visuals, and a 60fps UI motion system mirrored across app and showroom screens.",
+    "result": "Drove a 3.4x jump in test-ride bookings during launch quarter and anchored their Series A brand narrative.",
+    "metrics": [
+      {
+        "label": "Test Rides",
+        "value": "+340%"
+      },
+      {
+        "label": "Ad Recall",
+        "value": "78%"
+      },
+      {
+        "label": "Brand Assets",
+        "value": "120+"
+      }
+    ],
+    "featured": true,
+    "order": 2,
+    "createdAt": "2026-12-20T10:12:52.025Z",
+    "updatedAt": "2026-12-20T10:12:52.025Z"
+  },
+  {
+    "_id": "e8fe8f598b2d1d2b6513575b",
+    "slug": "saffron-cinema",
+    "title": "Saffron Reel",
+    "client": "Saffron Pictures",
+    "category": "Video Editing",
+    "year": "2026",
+    "tagline": "Cinema-paced edits crafted to stop the scroll.",
+    "summary": "End-to-end trailer editing, color grading, title graphics, and vertical cutdowns for a documentary production house.",
+    "imageUrl": "/assets/work/work-saffron-reel.jpg",
+    "accentColor": "#C49B56",
+    "services": [
+      "Video Editing",
+      "Color Grading",
+      "Motion Graphics",
+      "Sound Design"
+    ],
+    "brief": "Saffron Pictures had breathtaking raw footage but lacked cohesive pacing, lower-thirds, and high-retention vertical social cuts to win festival buzz.",
+    "craft": "Our edit suite built a signature prism-gold title system, custom sound stings, DaVinci Resolve film-grade LUTs, and 36 native 9:16 social reels tailored per platform.",
+    "result": "Accumulated 4.8M organic views in six weeks and cut average viewer drop-off in half during the critical first three seconds.",
+    "metrics": [
+      {
+        "label": "Organic Views",
+        "value": "4.8M"
+      },
+      {
+        "label": "3s Hold Rate",
+        "value": "84%"
+      },
+      {
+        "label": "Deliverables",
+        "value": "36 Cuts"
+      }
+    ],
+    "featured": true,
+    "order": 3,
+    "createdAt": "2026-12-20T10:12:52.025Z",
+    "updatedAt": "2026-12-20T10:12:52.025Z"
+  },
+  {
+    "_id": "993a0724eaec074f2ee7a0ca",
+    "slug": "zora-atelier",
+    "title": "Zora Atelier",
+    "client": "Zora Studio Apparel",
+    "category": "Graphic Design",
+    "year": "2025",
+    "tagline": "Tailored streetwear meets Swiss print craft.",
+    "summary": "Lookbook direction, woven hangtags, tote graphics, and seasonal campaign templates for an independent label.",
+    "imageUrl": "/assets/work/work-zora.jpg",
+    "accentColor": "#8A1E2D",
+    "services": [
+      "Graphic Design",
+      "Editorial Lookbook",
+      "Packaging",
+      "Social Templates"
+    ],
+    "brief": "Zora needed a physical unboxing and editorial experience strong enough to match the drape and stitching of their limited capsule collections.",
+    "craft": "We paired heavy unbleached cream cotton totes with crisp maroon hangtags, numbered geometric stamps, and a reusable Instagram carousel system built for rapid weekly drops.",
+    "result": "Average order value rose 41% post-rebrand and organic UGC shares tripled across Instagram and Pinterest.",
+    "metrics": [
+      {
+        "label": "AOV Growth",
+        "value": "+41%"
+      },
+      {
+        "label": "UGC Shares",
+        "value": "3.1x"
+      },
+      {
+        "label": "Templates Built",
+        "value": "45"
+      }
+    ],
+    "featured": true,
+    "order": 4,
+    "createdAt": "2026-12-20T10:12:52.025Z",
+    "updatedAt": "2026-12-20T10:12:52.025Z"
+  },
+  {
+    "_id": "ea72d1a62827cfd61279ebd0",
+    "slug": "arohan-fintech",
+    "title": "Arohan Pay",
+    "client": "Arohan Financial",
+    "category": "Digital",
+    "year": "2025",
+    "tagline": "Clarity and trust sculpted into every screen.",
+    "summary": "Full identity refresh, pitch deck architecture, 3D visual language, and AI-assisted campaign asset library.",
+    "imageUrl": "/assets/work/work-arohan.jpg",
+    "accentColor": "#211D1D",
+    "services": [
+      "Brand Identity",
+      "UI Direction",
+      "3D Geometric Art",
+      "AI Asset Pipeline"
+    ],
+    "brief": "Arohan was expanding from SMB invoicing to enterprise treasury software and needed visual gravity that CFOs immediately trusted.",
+    "craft": "We built a minimalist charcoal-and-gold visual grammar, custom isometric 3D metaphors, investor deck systems, and an internal prompt-to-brand kit accelerating campaign turnaround.",
+    "result": "Closed $8.2M in seed extension funding and halved marketing design turnaround time from six days to forty-eight hours.",
+    "metrics": [
+      {
+        "label": "Design Speed",
+        "value": "2x Faster"
+      },
+      {
+        "label": "Funding Raised",
+        "value": "$8.2M"
+      },
+      {
+        "label": "CTR Lift",
+        "value": "+64%"
+      }
+    ],
+    "featured": true,
+    "order": 5,
+    "createdAt": "2026-12-20T10:12:52.025Z",
+    "updatedAt": "2026-12-20T10:12:52.025Z"
+  },
+  {
+    "_id": "7ac369e265767e62c83a9fa7",
+    "slug": "dhwani-festival",
+    "title": "Dhwani Sound",
+    "client": "Dhwani Live & Pods",
+    "category": "Campaign",
+    "year": "2025",
+    "tagline": "Loud on the poster. Sharp in the feed.",
+    "summary": "Festival key visual, vinyl sleeves, animated stage backdrops, and creator reel packages.",
+    "imageUrl": "/assets/work/work-dhwani.jpg",
+    "accentColor": "#8A1E2D",
+    "services": [
+      "Campaign Identity",
+      "Graphic Design",
+      "Stage Motion",
+      "Reels Editing"
+    ],
+    "brief": "An independent music & podcast festival wanted a recognizable Bauhaus-inspired poster language that worked from tiny Spotify tiles to 30-foot LED walls.",
+    "craft": "We turned live acoustic waveforms into modular geometric discs in maroon, gold, and charcoal — cascading seamlessly across vinyl jackets, tickets, wristbands, and hype edits.",
+    "result": "18,000 tickets sold out 19 days early with zero print reprints needed.",
+    "metrics": [
+      {
+        "label": "Tickets Sold",
+        "value": "18K"
+      },
+      {
+        "label": "Early Sellout",
+        "value": "19 Days"
+      },
+      {
+        "label": "Reel Shares",
+        "value": "92K"
+      }
+    ],
+    "featured": true,
+    "order": 6,
+    "createdAt": "2026-12-20T10:12:52.025Z",
+    "updatedAt": "2026-12-20T10:12:52.025Z"
+  }
+]

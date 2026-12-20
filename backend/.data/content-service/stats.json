@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "e1138c357cee6831bbe411f7",
+    "value": 64,
+    "suffix": "",
+    "label": "brands given an unmistakable identity",
+    "order": 1,
+    "createdAt": "2026-12-20T11:33:25.133Z",
+    "updatedAt": "2026-12-20T11:33:25.133Z"
+  },
+  {
+    "_id": "f0ecdf02dc0fd629f63c9682",
+    "value": 140,
+    "suffix": "",
+    "label": "reels, films & edits shipped globally",
+    "order": 2,
+    "createdAt": "2026-12-20T11:33:25.133Z",
+    "updatedAt": "2026-12-20T11:33:25.133Z"
+  },
+  {
+    "_id": "1c5395f5d782e4910621db1d",
+    "value": 9,
+    "suffix": "",
+    "label": "years turning first glances into recall",
+    "order": 3,
+    "createdAt": "2026-12-20T11:33:25.133Z",
+    "updatedAt": "2026-12-20T11:33:25.133Z"
+  },
+  {
+    "_id": "9537fb95db8808a0aca3205e",
+    "value": 2,
+    "suffix": "",
+    "label": "working days to hear back from a human",
+    "order": 4,
+    "createdAt": "2026-12-20T11:33:25.133Z",
+    "updatedAt": "2026-12-20T11:33:25.133Z"
+  }
+]

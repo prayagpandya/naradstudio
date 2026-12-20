@@ -1,0 +1,47 @@
+[
+  {
+    "_id": "6a7b469f488a00da42e3b414",
+    "question": "What is included in a Narad Studio brand identity project?",
+    "answer": "Every identity sprint includes discovery strategy, primary and secondary logo lockups, monogram/favicon versions, full color specs (HEX, RGB, CMYK), typography pairing, usage rules, stationery mockups, and a polished Brand Guidelines PDF ready for your whole team.",
+    "category": "Branding",
+    "order": 1,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "1c30f472773c8cd6bbd830a5",
+    "question": "How fast do you deliver video editing and reel retainers?",
+    "answer": "Single reels and short-form edits turn around within 48 to 72 business hours including color grading, captions, motion titles, and two crisp revision rounds. Launch films and YouTube documentaries typically take 5 to 10 days.",
+    "category": "Video Editing",
+    "order": 2,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "824608fdad224b62b7ca4b97",
+    "question": "Do you work with startups outside India or only local clients?",
+    "answer": "We partner seamlessly with founders, personal brands, and marketing teams across India, UAE, UK, Europe, and North America — working asynchronously with crisp Notion briefs, Slack/WhatsApp updates, and direct creative director access.",
+    "category": "General",
+    "order": 3,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "ffc06e80e4da37940ff5c943",
+    "question": "How does your AI creative workflow protect brand originality?",
+    "answer": "Every concept begins and ends with human taste. We use AI strictly as an accelerator for moodboards, rapid visual exploration, voice-cleanups, and multi-format resizing — never shipping raw generic outputs or skipping custom art direction.",
+    "category": "AI",
+    "order": 4,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  },
+  {
+    "_id": "5aae2d8337b22ad8d96a13db",
+    "question": "How quickly can we start a project?",
+    "answer": "Send us a brief or ping us on WhatsApp (+91 94097 17999). We respond with a clear scope and kickoff slot within 2 working days, and usually open 2 to 3 new brand slots each month.",
+    "category": "General",
+    "order": 5,
+    "createdAt": "2026-12-20T10:12:52.026Z",
+    "updatedAt": "2026-12-20T10:12:52.026Z"
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "_id": "d515995f9a7e24ee8a0434ae",
+    "name": "Test Founder",
+    "email": "founder@example.com",
+    "company": "Apex Labs",
+    "serviceInterest": "Brand Identity",
+    "budget": "?50k - ?1.5L",
+    "message": "Testing full stack inquiry flow from API Gateway.",
+    "source": "website",
+    "status": "new",
+    "createdAt": "2026-12-20T10:13:22.786Z",
+    "updatedAt": "2026-12-20T10:13:22.786Z"
+  }
+]
